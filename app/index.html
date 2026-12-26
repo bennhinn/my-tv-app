@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My TV</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="midnight">
+
+  <div id="home" class="screen">
+    <div id="greeting"></div>
+    <div id="clock"></div>
+    <div id="date"></div>
+    <div id="tiles">
+      <div class="tile" data-open="photos">
+        <div class="tile-title">Photo frame</div>
+        <div class="tile-text">Full-screen slideshow</div>
+      </div>
+      <div class="tile" data-open="colours">
+        <div class="tile-title">Colours</div>
+        <div class="tile-text">Now: <span id="theme-name"></span></div>
+      </div>
+      <div class="tile" data-open="remote">
+        <div class="tile-title">Remote test</div>
+        <div class="tile-text">See what each button sends</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="photos" class="screen">
+    <div id="slide-a" class="slide"></div>
+    <div id="slide-b" class="slide"></div>
+    <div id="photo-clock"></div>
+  </div>
+
+  <div id="remote" class="screen">
+    <div class="heading">Press any button</div>
+    <div id="key-name">&ndash;</div>
+    <div id="key-code">Its name and code appear here</div>
+    <div class="hint">Press Back to return</div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

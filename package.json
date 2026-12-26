@@ -1,0 +1,9 @@
+{
+  "name": "my-tv-app",
+  "appName": "My TV",
+  "version": "1.0.0",
+  "description": "A clock, photo frame and remote tester for my Samsung TV.",
+  "packageType": "app",
+  "appPath": "app/index.html",
+  "keys": ["ColorF0Red", "ColorF1Green", "ColorF2Yellow", "ColorF3Blue", "MediaPlayPause"]
+}
