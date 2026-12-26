@@ -9,6 +9,10 @@ var CONFIG = {
   // Starting colours: 'midnight', 'forest', 'sunset' or 'light'
   theme: 'midnight',
 
+  // The radio screen: 'auto' is light from 6 in the morning and dark from 6 in the evening.
+  // Use 'day' or 'night' to keep one of them all the time.
+  radioLook: 'auto',
+
   // Put pictures in the app/photos folder and list their file names here,
   // e.g. ['beach.jpg', 'family.jpg']. While this is empty, coloured scenes are shown.
   // If this project is in a public GitHub repository, anyone can see these pictures.

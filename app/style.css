@@ -11,7 +11,7 @@ body {
 .screen.active { display: block; }
 
 /* Home. The 5% margin keeps text clear of the edge on TVs that crop the picture. */
-#home, #radio, #remote { padding: 5vh 5vw; }
+#home, #remote { padding: 5vh 5vw; }
 #greeting { font-size: 2.6rem; margin-top: 3vh; }
 #clock { font-size: 15rem; font-weight: 300; line-height: 1.1; margin-left: -0.8rem; }
 #date { font-size: 2.6rem; }
@@ -38,19 +38,120 @@ body {
   text-shadow: 0 0 1rem rgba(0, 0, 0, 0.8);
 }
 
-/* Radio. Four stations across and three rows on screen; radio.js slides the list. */
-#station-count { position: absolute; right: 5vw; top: 9vh; font-size: 1.8rem; }
-#station-window { position: absolute; left: 4vw; right: 4vw; top: 19vh; height: 57vh; overflow: hidden; }
-#stations { display: flex; flex-wrap: wrap; transition: transform 0.15s; }
-.cell { width: 25%; height: 19vh; padding: 1.2vh 1vw; }
-.station {
-  height: 100%; margin: 0; padding: 0 1.4rem; display: flex; align-items: center;
-  font-size: 1.9rem; line-height: 1.2; overflow: hidden; word-wrap: break-word;
+/* Radio. The radio, shelf, glass and buttons are one picture, so an old TV has no blur or
+   3D to work out. Everything below is placed to match it: 1rem is 19.2 of its pixels. */
+@font-face { font-family: Outfit; font-weight: 500; src: url("fonts/outfit-500.woff2") format("woff2"); }
+@font-face { font-family: Outfit; font-weight: 600; src: url("fonts/outfit-600.woff2") format("woff2"); }
+@font-face { font-family: Outfit; font-weight: 800; src: url("fonts/outfit-800.woff2") format("woff2"); }
+
+#scene {
+  position: absolute; left: 0; top: 0; width: 100rem; height: 56.25rem;
+  font-family: Outfit, "SamsungOne", "Samsung Sans", Roboto, Arial, sans-serif; font-weight: 600;
+  background-size: 100% 100%;
 }
-.station.playing { font-weight: bold; }
-.station.playing:before { content: "\25B6"; margin-right: 1rem; font-size: 1.5rem; }
-#radio-status { position: absolute; left: 5vw; right: 5vw; bottom: 12vh; font-size: 2.6rem; }
-#radio-help { position: absolute; left: 5vw; bottom: 6vh; font-size: 1.6rem; }
+#scene.day { background-color: #d5dcea; background-image: url("radio/day.jpg"); color: #141b36; }
+#scene.night { background-color: #20263c; background-image: url("radio/night.jpg"); color: #fff; }
+
+/* The same picture with the ring behind the radio lit, faded in while a station is on. */
+#ring {
+  position: absolute; left: 0; top: 0; width: 54.6875rem; height: 56.25rem;
+  background-size: 100% 100%; opacity: 0; transition: opacity 0.6s;
+}
+.day #ring { background-image: url("radio/day-lit.jpg"); }
+.night #ring { background-image: url("radio/night-lit.jpg"); }
+#scene.on #ring { opacity: 1; }
+#scene.waiting #ring { animation: waiting 1.2s ease-in-out infinite alternate; }
+@keyframes waiting { from { opacity: 0.1; } to { opacity: 0.8; } }
+
+#display span { flex: none; }
+#display {
+  position: absolute; left: 27.9rem; top: 19.35rem; width: 11.25rem; height: 6.8rem;
+  display: flex; align-items: center; justify-content: center;
+  line-height: 1.15; text-align: center; white-space: pre;
+  font-weight: 800; color: #ffc48c; opacity: 0.4; transform: skewY(-0.6deg); transition: opacity 0.3s;
+}
+#scene.on #display, #scene.waiting #display { opacity: 1; text-shadow: 0 0 1rem rgba(255, 140, 60, 0.7); }
+
+#knob {
+  position: absolute; left: 34.1rem; top: 28.6rem; width: 4.8rem; height: 5rem;
+  transition: transform 0.5s;
+}
+#knob:after {
+  content: ""; position: absolute; left: 2.25rem; top: 0.45rem; width: 0.3rem; height: 1.6rem;
+  border-radius: 0.12rem; background: #1b1512;
+}
+
+.button { position: absolute; top: 44.5833rem; width: 7.2917rem; height: 8.0208rem; }
+.button svg { position: absolute; fill: #36405f; }
+.night .button svg { fill: #e4e9fb; }
+#scene #button-main svg { fill: #fff; }
+#button-back { left: 16.6667rem; }
+#button-main { left: 23.9583rem; width: 8.3333rem; }
+#button-next { left: 32.2917rem; }
+#button-back svg { left: 2.2396rem; top: 2.5521rem; width: 2.8125rem; height: 2.8125rem; }
+#button-main svg { left: 2.3438rem; top: 2.1354rem; width: 3.6458rem; height: 3.6458rem; }
+#button-next svg { left: 2.2396rem; top: 2.5521rem; width: 2.8125rem; height: 2.8125rem; }
+.icon-stop, .on .icon-play, .waiting .icon-play { display: none; }
+.on .icon-stop, .waiting .icon-stop { display: block; }
+
+/* The buttons pushed in: three pieces of one small picture. */
+.pressed {
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0;
+  background-size: 22.9167rem 8.0208rem;
+}
+.day .pressed { background-image: url("radio/day-pressed.jpg"); }
+.night .pressed { background-image: url("radio/night-pressed.jpg"); }
+#button-main .pressed { background-position: -7.2917rem 0; }
+#button-next .pressed { background-position: -15.625rem 0; }
+.button.down .pressed { opacity: 1; }
+.button.down svg { transform: scale(0.9); }
+
+/* The glass: 39.8rem by 47.5rem */
+#glass { position: absolute; left: 55.2083rem; top: 4.375rem; width: 39.7917rem; height: 47.5rem; }
+#radio-clock { position: absolute; right: 3.125rem; top: 2.5rem; font-size: 1.875rem; line-height: 2.4rem; }
+#radio-status { position: absolute; left: 3.125rem; top: 2.5rem; font-size: 1.875rem; line-height: 2.4rem; }
+#radio-name {
+  position: absolute; left: 3.125rem; right: 3.125rem; top: 5.2rem; height: 6.8rem;
+  font-weight: 800; font-size: 6.4rem; line-height: 6.8rem; letter-spacing: -0.03em;
+  white-space: nowrap; overflow: hidden;
+}
+#radio-name.long {
+  font-size: 3.1rem; line-height: 3.4rem; letter-spacing: -0.02em; white-space: normal;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+#radio-about {
+  position: absolute; left: 3.125rem; right: 3.125rem; top: 12.5rem; font-weight: 500;
+  font-size: 1.875rem; line-height: 2.4rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.day #radio-status, .day #radio-about { color: #1b2340; }
+.night #radio-status, .night #radio-about { color: #dce2f8; }
+
+/* Six rows show at a time. radio.js slides the list and the bar behind the chosen row. The
+   window is wider than the rows so that the bar's shadow isn't cut off at the sides. */
+#station-window { position: absolute; left: 0; right: 0; top: 16.4rem; height: 30rem; overflow: hidden; }
+#stations { position: absolute; left: 0; right: 0; top: 0; transition: transform 0.15s; }
+.station { position: relative; height: 5rem; line-height: 5rem; padding: 0 9.6rem 0 3.125rem; font-size: 2.0833rem; }
+.station .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.station .side { position: absolute; right: 3.125rem; top: 0; font-size: 1.875rem; }
+.station .on-air { display: none; font-size: 1.5625rem; font-weight: 800; }
+.station.playing .on-air { display: inline; }
+.station.playing .frequency { display: none; }
+.day .on-air { color: #8a1d05; }
+.night .on-air { color: #ffb98f; }
+.night .station.focused .on-air { color: #fff; }
+#bar {
+  position: absolute; left: 1.4583rem; right: 1.4583rem; top: 0.2rem; height: 4.6rem;
+  border-radius: 1.7rem; transition: transform 0.15s;
+}
+.day #bar {
+  background: linear-gradient(145deg, #fff, #e6ebf5);
+  box-shadow: 0.3rem 0.35rem 0.8rem rgba(70, 84, 124, 0.4), inset 0 0.1rem 0.1rem #fff;
+}
+.night #bar {
+  background: linear-gradient(145deg, #de4a20, #c23610);
+  box-shadow: 0.3rem 0.4rem 0.9rem rgba(8, 10, 24, 0.55), inset 0 0.15rem 0.15rem rgba(255, 255, 255, 0.45),
+    inset 0 -0.35rem 0.6rem rgba(120, 24, 0, 0.35);
+}
 
 /* Remote test */
 .heading { font-size: 3rem; margin-top: 3vh; }

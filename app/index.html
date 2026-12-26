@@ -39,11 +39,29 @@
   </div>
 
   <div id="radio" class="screen">
-    <div class="heading">Radio</div>
-    <div id="station-count"></div>
-    <div id="station-window"><div id="stations"></div></div>
-    <div id="radio-status"></div>
-    <div id="radio-help">OK plays or stops &nbsp;&middot;&nbsp; Back keeps the radio on</div>
+    <div id="scene">
+      <div id="ring"></div>
+      <div id="display"><span id="display-text"></span></div>
+      <div id="knob"></div>
+
+      <div id="button-back" class="button"><div class="pressed"></div>
+        <svg viewBox="0 0 48 48"><path d="M34 10L14 24l20 14zM10 10h5v28h-5z"/></svg></div>
+      <div id="button-main" class="button"><div class="pressed"></div>
+        <svg viewBox="0 0 48 48"><path class="icon-play" d="M15 9l24 15-24 15z"/><path class="icon-stop" d="M16 12h16a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z"/></svg></div>
+      <div id="button-next" class="button"><div class="pressed"></div>
+        <svg viewBox="0 0 48 48"><path d="M14 10l20 14-20 14zM33 10h5v28h-5z"/></svg></div>
+
+      <div id="glass">
+        <div id="radio-clock"></div>
+        <div id="radio-status"></div>
+        <div id="radio-name"><span></span></div>
+        <div id="radio-about"></div>
+        <div id="station-window">
+          <div id="bar"></div>
+          <div id="stations"></div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div id="remote" class="screen">

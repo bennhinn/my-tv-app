@@ -56,6 +56,7 @@
     el('photo-clock').textContent = timeText(now);
     el('date').textContent = DAYS[now.getDay()] + ' ' + now.getDate() + ' ' + MONTHS[now.getMonth()];
     el('greeting').textContent = greeting(now.getHours()) + (CONFIG.name ? ', ' + CONFIG.name : '');
+    Radio.tick(timeText(now), now.getHours());
   }
 
   // ---- Colours (remembered after the app closes) ----

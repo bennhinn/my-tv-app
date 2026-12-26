@@ -16,16 +16,28 @@ If TizenBrew shows an SDB error, set the TV's Host PC IP to `127.0.0.1` (Apps > 
 hold the power button until the Samsung logo appears.
 
 ## Radio
-OK plays or stops a station, and Back keeps it playing behind the clock or photos. Channel up and
-down switch stations. The station list comes live from [Radio Browser](https://www.radio-browser.info),
-a free community directory.
+- **Up / Down**: move through the stations
+- **OK**: play the highlighted station, or stop it if it is on
+- **Left / Right**: play the station before or after
+- **Back**: go to the home screen and keep the radio playing behind the clock or photos
+- **Channel up / down**: switch stations from any screen
+
+The radio is light from 6 in the morning and dark from 6 in the evening, by the TV's clock.
+
+The station list comes live from [Radio Browser](https://www.radio-browser.info), a free community
+directory. The display shows a station's Nairobi frequency, or a short name if it isn't known.
+The sound comes over the internet, so the frequency is only a label.
 
 ## Change it
-- `app/config.js`: name, clock style, colours and photos
-- `app/stations.js`: which radio stations come first, and which are hidden
+- `app/config.js`: name, clock style, colours, photos, and a light or dark radio
+- `app/stations.js`: which radio stations come first, their frequencies, and which are hidden
 - `app/radio.js`: the radio player
 - `app/style.css`: how it looks
+- `app/radio/`: the pictures of the radio
 - `app/app.js`: what it does
 
 Keep to older JavaScript (`var` and `function`, no `let`, `=>` or template strings), because
 2017-2018 TVs cannot read newer syntax.
+
+The lettering is [Outfit](https://github.com/Outfitio/Outfit-Fonts), free to use under the licence in
+`app/fonts/OFL.txt`.
