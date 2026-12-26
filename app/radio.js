@@ -79,19 +79,21 @@ var Radio = (function () {
     return list;
   }
 
-  // Stations in stations.js come first, in that order and with those names, but with fresh links.
+  // Stations in stations.js always come first, in that order and with those names. They get
+  // fresh links from the directory, and keep their saved ones in case it doesn't list them.
   function favouritesFirst(list) {
-    var order = STATIONS.map(function (station) { return sameName(station.name); });
-    function rank(station) {
-      var place = order.indexOf(sameName(station.name));
-      if (place === -1) { return order.length; }
-      station.name = STATIONS[place].name;
-      return place;
-    }
-    return list
-      .map(function (station, index) { return { station: station, rank: rank(station), index: index }; })
-      .sort(function (a, b) { return a.rank - b.rank || a.index - b.index; })
-      .map(function (item) { return item.station; });
+    var others = list.slice();
+    var favourites = STATIONS.map(function (saved) {
+      var station = { name: saved.name, links: [] };
+      others = others.filter(function (listed) {
+        if (sameName(listed.name) !== sameName(saved.name)) { return true; }
+        station.links = listed.links.slice();
+        return false;
+      });
+      saved.links.forEach(function (link) { addLink(station.links, link); });
+      return station;
+    });
+    return favourites.concat(others);
   }
 
   function download(server) {

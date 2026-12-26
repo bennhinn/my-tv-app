@@ -1,7 +1,7 @@
 {
   "name": "my-tv-app",
   "appName": "My TV",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Kenyan radio, a clock, photo frame and remote tester for my Samsung TV.",
   "packageType": "app",
   "appPath": "app/index.html",

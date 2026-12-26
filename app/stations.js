@@ -1,5 +1,5 @@
 // Stations listed here are shown first, in this order and with these names. Move, rename
-// or delete lines to suit you. The links are only used when the live directory can't be reached.
+// or delete lines to suit you. The links here are spares: newer ones from the directory go first.
 var STATIONS = [
   { name: 'Radio Citizen', links: ['https://radiocitizen-atunwadigital.streamguys1.com/radiocitizen',
       'https://radiocitizen-atunwadigital.streamguys1.com/radiocitizen/playlist.m3u8'] },
@@ -9,6 +9,7 @@ var STATIONS = [
       'https://kiss100fm-atunwadigital.streamguys1.com/kiss100fm'] },
   { name: 'Capital FM', links: ['https://atunwadigital.streamguys1.com/capitalfm',
       'https://capitalfm-atunwadigital.streamguys1.com/capitalfm'] },
+  { name: 'Hope FM', links: ['https://a5.asurahosting.com:7530/radio.mp3'] },
   { name: 'Radio Maisha', links: ['https://radiomaisha-atunwadigital.streamguys1.com/radiomaisha'] },
   { name: 'Milele FM', links: ['https://milelefm-atunwadigital.streamguys1.com/milelefm'] },
   { name: 'Radio 47', links: ['https://streaming.shoutcast.com/radio-47?ver=690109',
