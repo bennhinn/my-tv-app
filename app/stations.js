@@ -1,0 +1,53 @@
+// Stations listed here are shown first, in this order and with these names. Move, rename
+// or delete lines to suit you. The links are only used when the live directory can't be reached.
+var STATIONS = [
+  { name: 'Radio Citizen', links: ['https://radiocitizen-atunwadigital.streamguys1.com/radiocitizen',
+      'https://radiocitizen-atunwadigital.streamguys1.com/radiocitizen/playlist.m3u8'] },
+  { name: 'Radio Jambo', links: ['https://radiojambo-atunwadigital.streamguys1.com/radiojambo'] },
+  { name: 'Classic 105', links: ['https://classic105-atunwadigital.streamguys1.com/classic105'] },
+  { name: 'Kiss 100', links: ['https://atunwadigital.streamguys1.com/kiss100fm',
+      'https://kiss100fm-atunwadigital.streamguys1.com/kiss100fm'] },
+  { name: 'Capital FM', links: ['https://atunwadigital.streamguys1.com/capitalfm',
+      'https://capitalfm-atunwadigital.streamguys1.com/capitalfm'] },
+  { name: 'Radio Maisha', links: ['https://radiomaisha-atunwadigital.streamguys1.com/radiomaisha'] },
+  { name: 'Milele FM', links: ['https://milelefm-atunwadigital.streamguys1.com/milelefm'] },
+  { name: 'Radio 47', links: ['https://streaming.shoutcast.com/radio-47?ver=690109',
+      'https://streaming.shoutcast.com/radio-47'] },
+  { name: 'NRG Radio', links: ['https://uksouth.streaming.broadcast.radio/nrg'] },
+  { name: 'Homeboyz Radio', links: ['https://homeboyzradio-atunwadigital.streamguys1.com/homeboyzradio'] },
+  { name: 'Nation FM', links: ['http://stream.radiojar.com/3by7s8eg65quv'] },
+  { name: 'Hot 96', links: ['https://hot96-atunwadigital.streamguys1.com/hot96',
+      'https://hot96-atunwadigital.streamguys1.com/hot96/playlist.m3u8'] },
+  { name: 'Ghetto Radio', links: ['https://stream.zeno.fm/t2wky7h647zuv',
+      'https://stream.zeno.fm/kvudezx1h2zuv'] },
+  { name: 'KBC', links: ['http://stream.zeno.fm/ud2u96xst5quv'] },
+  { name: 'Kameme FM', links: ['https://kamemefm-atunwadigital.streamguys1.com/kamemefm'] },
+  { name: 'Inooro FM', links: ['https://inoorofm-atunwadigital.streamguys1.com/inoorofm',
+      'https://inoorofm-atunwadigital.streamguys1.com/inoorofm/playlist.m3u8'] },
+  { name: 'Ramogi FM', links: ['https://ramogifm-atunwadigital.streamguys1.com/ramogifm',
+      'https://ramogifm-atunwadigital.streamguys1.com/ramogifm/playlist.m3u8'] },
+  { name: 'Mulembe FM', links: ['https://mulembefm-atunwadigital.streamguys1.com/mulembefm'] },
+  { name: 'Egesa FM', links: ['https://egesafm-atunwadigital.streamguys1.com/egesafm'] },
+  { name: 'Musyi FM', links: ['https://musyifm-atunwadigital.streamguys1.com/musyifm'] },
+  { name: 'Chamgei FM', links: ['https://chamgeifm-atunwadigital.streamguys1.com/chamgeifm'] },
+  { name: 'Sulwe FM', links: ['https://sulwefm-atunwadigital.streamguys1.com/sulwefm'] },
+  { name: 'Vuuka FM', links: ['https://vuukafm-atunwadigital.streamguys1.com/vuukafm'] },
+  { name: 'Muuga FM', links: ['https://muugafm-atunwadigital.streamguys1.com/muugafm'] },
+  { name: 'Wimwaro FM', links: ['https://wimwarofm-atunwadigital.streamguys1.com/wimwarofm'] },
+  { name: 'Bahari FM', links: ['https://baharifm-atunwadigital.streamguys1.com/baharifm'] },
+  { name: 'Msenangu FM', links: ['https://msenangufm-atunwadigital.streamguys1.com/msenangufm'] },
+  { name: 'Meru FM', links: ['https://merufm-atunwadigital.streamguys1.com/merufm'] },
+  { name: 'Gukena FM', links: ['https://gukenafm-atunwadigital.streamguys1.com/gukenafm'] },
+  { name: 'Mayian FM', links: ['https://mayianfm-atunwadigital.streamguys1.com/mayianfm'] },
+  { name: 'Radio Maria', links: ['http://141.95.98.87:8069/stream',
+      'https://dreamsiteradiocp5.com/proxy/rmkenyanai?mp=%2Fstream'] },
+  { name: 'Truth FM', links: ['https://truthfm-atunwadigital.streamguys1.com/truthfm'] },
+  { name: 'Biblia Husema', links: ['https://bhbradio-atunwadigital.streamguys1.com/bhbradio'] },
+  { name: 'Jesus Is Lord Radio', links: ['https://s3.radio.co/s97f38db97/listen'] },
+  { name: 'Radio Waumini', links: ['http://stream.zeno.fm/gvk894g072quv'] }
+];
+
+// The directory lists these under Kenya, but they are foreign channels. Add any others you
+// don't want to see, spelled exactly as the TV shows them.
+var HIDDEN_STATIONS = ['REGGAE ROOTS', 'IRIE FM JAMAICA', 'CARRIBEAN', 'ALLIZINIC FM',
+  'Exclusive radio George Straight', 'George Jones'];

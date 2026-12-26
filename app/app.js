@@ -7,9 +7,13 @@
   // 10009 is Back on a Samsung remote. Escape does the same on a computer.
   var BACK = 10009, ESCAPE = 27;
 
+  var PLAY_PAUSE = 10252, PLAY = 415, PAUSE = 19, STOP = 413;
+  var CHANNEL_UP = 427, CHANNEL_DOWN = 428;
+
   var KEY_NAMES = {
     37: 'Left', 38: 'Up', 39: 'Right', 40: 'Down', 13: 'OK',
-    403: 'Red', 404: 'Green', 405: 'Yellow', 406: 'Blue', 10252: 'Play / Pause'
+    403: 'Red', 404: 'Green', 405: 'Yellow', 406: 'Blue', 10252: 'Play / Pause',
+    415: 'Play', 19: 'Pause', 413: 'Stop', 427: 'Channel up', 428: 'Channel down'
   };
   var THEMES = ['midnight', 'forest', 'sunset', 'light'];
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -94,6 +98,7 @@
     el(screen).className = 'screen active';
     clearTimeout(slideTimer);
     if (name === 'photos') { showSlide(slideNumber); }
+    if (name === 'radio') { Radio.open(); }
   }
 
   function focusTile(index) {
@@ -110,9 +115,29 @@
 
   // Back on the home screen returns to TizenBrew, or closes the app if there is nothing behind it.
   function leaveApp() {
+    Radio.stop();
     if (history.length > 1) { history.back(); return; }
     if (window.tizen && tizen.application) { tizen.application.getCurrentApplication().exit(); }
   }
+
+  // ---- Radio: works from every screen, so it can play behind the clock or photos ----
+  function showNowPlaying() {
+    var name = Radio.nowPlaying();
+    el('radio-tile').textContent = name ? 'On: ' + name : 'Kenyan stations';
+  }
+
+  function radioButton(key) {
+    if (key === PLAY_PAUSE) { Radio.toggle(); }
+    if (key === PLAY && !Radio.nowPlaying()) { Radio.toggle(); }
+    if ((key === PAUSE || key === STOP) && Radio.nowPlaying()) { Radio.stop(); }
+    if (key === CHANNEL_UP) { Radio.step(1); }
+    if (key === CHANNEL_DOWN) { Radio.step(-1); }
+  }
+
+  // The TV keeps the channel buttons to itself unless an app asks for them.
+  ['ChannelUp', 'ChannelDown'].forEach(function (name) {
+    try { tizen.tvinputdevice.registerKey(name); } catch (e) { /* not on a TV */ }
+  });
 
   // ---- Remote control ----
   document.addEventListener('keydown', function (event) {
@@ -124,6 +149,8 @@
       return;
     }
 
+    if (screen !== 'remote') { radioButton(key); }
+
     if (screen === 'home') {
       if (key === LEFT) { focusTile(focused - 1); }
       if (key === RIGHT) { focusTile(focused + 1); }
@@ -131,6 +158,8 @@
     } else if (screen === 'photos') {
       if (key === LEFT) { showSlide(slideNumber - 1); }
       if (key === RIGHT) { showSlide(slideNumber + 1); }
+    } else if (screen === 'radio') {
+      Radio.key(key);
     } else if (screen === 'remote') {
       el('key-name').textContent = KEY_NAMES[key] || 'Unnamed button';
       el('key-code').textContent = 'Code ' + key;
@@ -141,6 +170,7 @@
 
   setTheme(savedTheme() || CONFIG.theme);
   focusTile(0);
+  Radio.start(showNowPlaying);
   updateClock();
   setInterval(updateClock, 1000);
   show('home');

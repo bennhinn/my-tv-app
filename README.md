@@ -1,6 +1,7 @@
 # My TV
 
-A small app for Samsung TVs that run TizenBrew: clock, photo frame, colour themes and a remote tester.
+A small app for Samsung TVs that run TizenBrew: Kenyan radio, clock, photo frame, colour
+themes and a remote tester.
 
 ## Try it on a computer
 Double-click `app/index.html`. Use the arrow keys, Enter for OK and Escape for Back.
@@ -14,8 +15,15 @@ Double-click `app/index.html`. Use the arrow keys, Enter for OK and Escape for B
 If TizenBrew shows an SDB error, set the TV's Host PC IP to `127.0.0.1` (Apps > 12345), then
 hold the power button until the Samsung logo appears.
 
+## Radio
+OK plays or stops a station, and Back keeps it playing behind the clock or photos. Channel up and
+down switch stations. The station list comes live from [Radio Browser](https://www.radio-browser.info),
+a free community directory.
+
 ## Change it
 - `app/config.js`: name, clock style, colours and photos
+- `app/stations.js`: which radio stations come first, and which are hidden
+- `app/radio.js`: the radio player
 - `app/style.css`: how it looks
 - `app/app.js`: what it does
 

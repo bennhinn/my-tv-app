@@ -11,7 +11,7 @@ body {
 .screen.active { display: block; }
 
 /* Home. The 5% margin keeps text clear of the edge on TVs that crop the picture. */
-#home, #remote { padding: 5vh 5vw; }
+#home, #radio, #remote { padding: 5vh 5vw; }
 #greeting { font-size: 2.6rem; margin-top: 3vh; }
 #clock { font-size: 15rem; font-weight: 300; line-height: 1.1; margin-left: -0.8rem; }
 #date { font-size: 2.6rem; }
@@ -37,6 +37,20 @@ body {
   position: absolute; right: 5vw; bottom: 6vh; font-size: 5rem; color: #fff;
   text-shadow: 0 0 1rem rgba(0, 0, 0, 0.8);
 }
+
+/* Radio. Four stations across and three rows on screen; radio.js slides the list. */
+#station-count { position: absolute; right: 5vw; top: 9vh; font-size: 1.8rem; }
+#station-window { position: absolute; left: 4vw; right: 4vw; top: 19vh; height: 57vh; overflow: hidden; }
+#stations { display: flex; flex-wrap: wrap; transition: transform 0.15s; }
+.cell { width: 25%; height: 19vh; padding: 1.2vh 1vw; }
+.station {
+  height: 100%; margin: 0; padding: 0 1.4rem; display: flex; align-items: center;
+  font-size: 1.9rem; line-height: 1.2; overflow: hidden; word-wrap: break-word;
+}
+.station.playing { font-weight: bold; }
+.station.playing:before { content: "\25B6"; margin-right: 1rem; font-size: 1.5rem; }
+#radio-status { position: absolute; left: 5vw; right: 5vw; bottom: 12vh; font-size: 2.6rem; }
+#radio-help { position: absolute; left: 5vw; bottom: 6vh; font-size: 1.6rem; }
 
 /* Remote test */
 .heading { font-size: 3rem; margin-top: 3vh; }

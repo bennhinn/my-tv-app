@@ -13,6 +13,10 @@
     <div id="clock"></div>
     <div id="date"></div>
     <div id="tiles">
+      <div class="tile" data-open="radio">
+        <div class="tile-title">Radio</div>
+        <div class="tile-text" id="radio-tile">Kenyan stations</div>
+      </div>
       <div class="tile" data-open="photos">
         <div class="tile-title">Photo frame</div>
         <div class="tile-text">Full-screen slideshow</div>
@@ -23,7 +27,7 @@
       </div>
       <div class="tile" data-open="remote">
         <div class="tile-title">Remote test</div>
-        <div class="tile-text">See what each button sends</div>
+        <div class="tile-text">See button codes</div>
       </div>
     </div>
   </div>
@@ -34,6 +38,14 @@
     <div id="photo-clock"></div>
   </div>
 
+  <div id="radio" class="screen">
+    <div class="heading">Radio</div>
+    <div id="station-count"></div>
+    <div id="station-window"><div id="stations"></div></div>
+    <div id="radio-status"></div>
+    <div id="radio-help">OK plays or stops &nbsp;&middot;&nbsp; Back keeps the radio on</div>
+  </div>
+
   <div id="remote" class="screen">
     <div class="heading">Press any button</div>
     <div id="key-name">&ndash;</div>
@@ -42,6 +54,8 @@
   </div>
 
   <script src="config.js"></script>
+  <script src="stations.js"></script>
+  <script src="radio.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
