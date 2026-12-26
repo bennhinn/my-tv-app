@@ -9,8 +9,12 @@ Double-click `app/index.html`. Use the arrow keys, Enter for OK and Escape for B
 ## Put it on the TV
 1. Upload everything in this folder to a **public** GitHub repository, with `package.json` at the top level.
 2. On the TV, open TizenBrew and go to the module manager (the box icon).
-3. Choose **Add GitHub Module** and type `bennhinn/my-tv-app`.
-4. Go back to the TizenBrew home screen and open **My TV**.
+3. If **My TV** is already in the list, press OK on it to remove the old version.
+4. Choose **Add GitHub Module** and type `bennhinn/my-tv-app@55dc2d2`.
+5. Go back to the TizenBrew home screen. The app should say **My TV (1.2.0)**. Open it.
+
+The part after `@` is the version: the short code GitHub shows beside each change. Always include it.
+Without it, the TV can get a mix of old and new files for up to 12 hours after a change.
 
 If TizenBrew shows an SDB error, set the TV's Host PC IP to `127.0.0.1` (Apps > 12345), then
 hold the power button until the Samsung logo appears.
